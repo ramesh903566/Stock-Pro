@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StockPro — Smart Portfolio Management System. Track, trade, and manage your stock investments with real-time market data.">
+  <title>StockPro — Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ── Login Page Enhancements ── */
+    .auth-page {
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated gradient orbs */
+    .auth-page::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
+      top: -200px; left: -200px;
+      pointer-events: none;
+      animation: float-orb 8s ease-in-out infinite alternate;
+    }
+
+    .auth-page::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(0,153,255,0.07) 0%, transparent 70%);
+      bottom: -150px; right: -150px;
+      pointer-events: none;
+      animation: float-orb 10s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes float-orb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.15); }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particle-rise linear infinite;
+    }
+
+    @keyframes particle-rise {
+      0% { opacity: 0; transform: translateY(0) scale(0.5); }
+      20% { opacity: 0.4; }
+      80% { opacity: 0.2; }
+      100% { opacity: 0; transform: translateY(-100vh) scale(1.2); }
+    }
+
+    /* Auth box entrance animation */
+    .auth-box {
+      animation: box-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+      backdrop-filter: blur(10px);
+      background: rgba(13, 17, 32, 0.85);
+      border: 1px solid rgba(30, 40, 64, 0.6);
+      box-shadow:
+        0 0 0 1px rgba(0,229,160,0.05),
+        0 20px 60px rgba(0,0,0,0.4),
+        0 0 120px rgba(0,229,160,0.03);
+    }
+
+    @keyframes box-enter {
+      0% { opacity: 0; transform: translateY(30px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Logo pulse */
+    .auth-logo {
+      position: relative;
+    }
+
+    .auth-logo::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: logo-line 2s ease-in-out infinite;
+    }
+
+    @keyframes logo-line {
+      0%, 100% { width: 40px; opacity: 0.6; }
+      50% { width: 60px; opacity: 1; }
+    }
+
+    /* Enhanced tab transition */
+    .auth-tab {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-tab::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0,229,160,0.2), rgba(0,153,255,0.1));
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 7px;
+    }
+
+    .auth-tab:hover::before { opacity: 1; }
+    .auth-tab.active::before { opacity: 0; }
+
+    /* Password wrapper */
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 44px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      transition: color 0.2s;
+      line-height: 1;
+    }
+
+    .password-toggle:hover { color: var(--accent); }
+
+    /* Button loading state */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,229,160,0.2);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary.loading {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .btn-primary.loading .btn-text { opacity: 0; }
+
+    .btn-primary .spinner {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary.loading .spinner { display: flex; }
+
+    .spinner-dot {
+      width: 6px; height: 6px;
+      background: var(--bg);
+      border-radius: 50%;
+      margin: 0 3px;
+      animation: spinner-bounce 0.6s ease-in-out infinite;
+    }
+
+    .spinner-dot:nth-child(2) { animation-delay: 0.1s; }
+    .spinner-dot:nth-child(3) { animation-delay: 0.2s; }
+
+    @keyframes spinner-bounce {
+      0%, 100% { transform: translateY(0); opacity: 0.4; }
+      50% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    /* Form transitions */
+    .form-panel {
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .form-panel.hidden {
+      display: none !important;
+    }
+
+    .form-panel.entering {
+      animation: form-enter 0.3s ease-out both;
+    }
+
+    @keyframes form-enter {
+      0% { opacity: 0; transform: translateX(12px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Input focus glow */
+    .form-group input {
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,229,160,0.08);
+    }
+
+    /* Alert animations */
+    .alert {
+      animation: alert-in 0.3s ease-out;
+    }
+
+    @keyframes alert-in {
+      0% { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Demo credentials styling */
+    .demo-creds {
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: rgba(0,153,255,0.06);
+      border: 1px solid rgba(0,153,255,0.12);
+      border-radius: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .demo-creds strong {
+      color: var(--accent);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .demo-creds strong:hover { opacity: 0.7; }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .auth-box {
+        width: 92vw;
+        padding: 28px 24px;
+        border-radius: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-page">
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="auth-box">
+
+    <div class="auth-logo">Stock<span>Pro</span></div>
+    <div class="auth-subtitle">Smart Portfolio Management System</div>
+
+    <!-- TABS -->
+    <div class="auth-tabs" role="tablist">
+      <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true" aria-controls="form-login" onclick="switchTab('login')">Login</button>
+      <button class="auth-tab" id="tab-register" role="tab" aria-selected="false" aria-controls="form-register" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="form-login" class="form-panel" autocomplete="on" novalidate>
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="login-password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+          <button type="button" class="password-toggle" onclick="togglePassword('login-password', this)" aria-label="Toggle password visibility">👁</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" id="btn-login">
+        <span class="btn-text">Login →</span>
+        <span class="spinner"><span class="spinner-dot"></span><span class="spinner-dot"></span><span class="spinner-dot"></span></span>
+      </button>
+      <div class="alert" id="login-msg" role="alert"></div>
+
+      <div class="demo-creds">
+        Demo: <strong onclick="fillDemo()" title="Click to fill">demo@example.com</strong> / <strong onclick="fillDemo()" title="Click to fill">password</strong>
+      </div>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="form-register" class="form-panel hidden" autocomplete="on" novalidate>
+      <div class="form-group">
+        <label for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" name="name" placeholder="Your Name" autocomplete="name" required>
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Password</label>
+        <div class="password-wrapper">
+          <input type="password" id="reg-password" name="password" placeholder="Min 6 characters" autocomplete="new-password" required minlength="6">
+          <button type="button" class="password-toggle" onclick="togglePassword('reg-password', this)" aria-label="Toggle password visibility">👁</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" id="btn-register">
+        <span class="btn-text">Create Account →</span>
+        <span class="spinner"><span class="spinner-dot"></span><span class="spinner-dot"></span><span class="spinner-dot"></span></span>
+      </button>
+      <div class="alert" id="reg-msg" role="alert"></div>
+    </form>
+
+  </div>
+</div>
+
+<script>
+// ── Tab switching ──
+function switchTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+  document.getElementById('tab-login').setAttribute('aria-selected', tab === 'login');
+  document.getElementById('tab-register').setAttribute('aria-selected', tab === 'register');
+
+  const loginForm = document.getElementById('form-login');
+  const regForm   = document.getElementById('form-register');
+
+  if (tab === 'login') {
+    regForm.classList.add('hidden');
+    loginForm.classList.remove('hidden');
+    loginForm.classList.add('entering');
+    setTimeout(() => loginForm.classList.remove('entering'), 300);
+    document.getElementById('login-email').focus();
+  } else {
+    loginForm.classList.add('hidden');
+    regForm.classList.remove('hidden');
+    regForm.classList.add('entering');
+    setTimeout(() => regForm.classList.remove('entering'), 300);
+    document.getElementById('reg-name').focus();
+  }
+
+  // Clear any displayed messages
+  document.getElementById('login-msg').style.display = 'none';
+  document.getElementById('reg-msg').style.display = 'none';
+}
+
+// ── Login ──
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-password').value;
+  const msgEl = document.getElementById('login-msg');
+  const btn   = document.getElementById('btn-login');
+
+  if (!email || !pass) { showMsg(msgEl, 'Please fill in all fields.', 'error'); return; }
+
+  btn.classList.add('loading');
+
+  try {
+    const fd = new FormData();
+    fd.append('action',   'login');
+    fd.append('email',    email);
+    fd.append('password', pass);
+
+    const res  = await fetch('php/auth.php', { method: 'POST', body: fd });
+    const data = await res.json();
+
+    if (data.success) {
+      showMsg(msgEl, 'Welcome, ' + data.name + '!', 'success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+    } else {
+      showMsg(msgEl, data.message || 'Login failed.', 'error');
+      btn.classList.remove('loading');
+    }
+  } catch (err) {
+    showMsg(msgEl, 'Network error. Please check your connection.', 'error');
+    btn.classList.remove('loading');
+    console.error('Login error:', err);
+  }
+}
+
+// ── Register ──
+async function doRegister() {
+  const name  = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const pass  = document.getElementById('reg-password').value;
+  const msgEl = document.getElementById('reg-msg');
+  const btn   = document.getElementById('btn-register');
+
+  if (!name || !email || !pass) { showMsg(msgEl, 'Please fill in all fields.', 'error'); return; }
+  if (pass.length < 6) { showMsg(msgEl, 'Password must be at least 6 characters.', 'error'); return; }
+
+  btn.classList.add('loading');
+
+  try {
+    const fd = new FormData();
+    fd.append('action',   'register');
+    fd.append('name',     name);
+    fd.append('email',    email);
+    fd.append('password', pass);
+
+    const res  = await fetch('php/auth.php', { method: 'POST', body: fd });
+    const data = await res.json();
+
+    showMsg(msgEl, data.message, data.success ? 'success' : 'error');
+
+    if (data.success) {
+      setTimeout(() => {
+        btn.classList.remove('loading');
+        switchTab('login');
+        // Pre-fill the email for convenience
+        document.getElementById('login-email').value = email;
+        document.getElementById('login-password').focus();
+      }, 1500);
+    } else {
+      btn.classList.remove('loading');
+    }
+  } catch (err) {
+    showMsg(msgEl, 'Network error. Please check your connection.', 'error');
+    btn.classList.remove('loading');
+    console.error('Register error:', err);
+  }
+}
+
+// ── Message display ──
+function showMsg(el, msg, type) {
+  el.textContent = msg;
+  el.className = 'alert alert-' + type;
+  el.style.display = 'block';
+}
+
+// ── Password toggle ──
+function togglePassword(inputId, btn) {
+  const input = document.getElementById(inputId);
+  if (input.type === 'password') {
+    input.type = 'text';
+    btn.textContent = '🔒';
+  } else {
+    input.type = 'password';
+    btn.textContent = '👁';
+  }
+}
+
+// ── Fill demo credentials ──
+function fillDemo() {
+  document.getElementById('login-email').value = 'demo@example.com';
+  document.getElementById('login-password').value = 'password';
+  document.getElementById('login-password').focus();
+}
+
+// ── Form submit handlers (replaces global keydown) ──
+document.getElementById('form-login').addEventListener('submit', e => {
+  e.preventDefault();
+  doLogin();
+});
+
+document.getElementById('form-register').addEventListener('submit', e => {
+  e.preventDefault();
+  doRegister();
+});
+
+// ── Generate floating particles ──
+(function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = '-10px';
+    p.style.animationDuration = (6 + Math.random() * 8) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 3) + 'px';
+    container.appendChild(p);
+  }
+})();
+</script>
+</body>
+</html>

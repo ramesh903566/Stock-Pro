@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockPro — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Session Guard -->
+<script>
+  // Quick session check on load
+  fetch('php/dashboard.php?action=summary')
+    .then(r => r.json())
+    .then(d => { if (d.error === 'Unauthorized') window.location.href = 'index.html'; })
+    .catch(() => {});
+</script>
+
+<div class="app">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Stock<span>Pro</span></div>
+
+    <nav>
+      <button class="nav-item active" data-page="dashboard">
+        <span class="icon">📊</span> Dashboard
+      </button>
+      <button class="nav-item" data-page="stocks">
+        <span class="icon">📈</span> Stocks
+      </button>
+      <button class="nav-item" data-page="transactions">
+        <span class="icon">🧾</span> Transactions
+      </button>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="user-name" id="user-display-name">—</div>
+      <div class="user-email">Portfolio Investor</div>
+      <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- ══════════════════════════════════════
+         PAGE: DASHBOARD
+    ══════════════════════════════════════ -->
+    <div class="page active" id="page-dashboard">
+
+      <div class="page-header">
+        <div class="page-title">Dashboard</div>
+        <div class="page-subtitle">Your portfolio at a glance</div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="cards-row">
+        <div class="card">
+          <div class="card-label">Wallet Balance</div>
+          <div class="card-value blue" id="card-wallet">—</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Total Invested</div>
+          <div class="card-value gold" id="card-invested">—</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Current Value</div>
+          <div class="card-value" id="card-current">—</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Total P&amp;L</div>
+          <div class="card-value" id="card-pnl">—</div>
+        </div>
+      </div>
+
+      <div class="cards-row" style="grid-template-columns:1fr;">
+        <div class="card">
+          <div class="card-label">Net Worth (Wallet + Portfolio)</div>
+          <div class="card-value green" id="card-networth">—</div>
+        </div>
+      </div>
+
+      <!-- Portfolio Holdings -->
+      <div class="section">
+        <div class="section-title">My Portfolio</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Stock</th>
+                <th>Sector</th>
+                <th>Qty</th>
+                <th>Avg Price</th>
+                <th>Current Price</th>
+                <th>Current Value</th>
+                <th>P&amp;L</th>
+              </tr>
+            </thead>
+            <tbody id="portfolio-tbody">
+              <tr><td colspan="7" class="loading">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+
+        <!-- Recent Transactions -->
+        <div class="section">
+          <div class="section-title">Recent Transactions</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Stock</th>
+                  <th>Type</th>
+                  <th>Details</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="recent-tx-tbody">
+                <tr><td colspan="5" class="loading">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Top Stocks -->
+        <div class="section">
+          <div class="section-title">Top Movers Today</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Name</th>
+                  <th>Sector</th>
+                  <th>Price</th>
+                  <th>Day %</th>
+                </tr>
+              </thead>
+              <tbody id="top-stocks-tbody">
+                <tr><td colspan="5" class="loading">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PAGE: STOCKS
+    ══════════════════════════════════════ -->
+    <div class="page" id="page-stocks">
+
+      <div class="page-header">
+        <div class="page-title">Stock Market</div>
+        <div class="page-subtitle">Browse, search, buy and sell stocks</div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="stock-search" placeholder="🔍  Search by name or symbol...">
+        <select id="sector-filter">
+          <option value="">All Sectors</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Company</th>
+              <th>Sector</th>
+              <th>Price (₹)</th>
+              <th>Day Change</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="stocks-tbody">
+            <tr><td colspan="6" class="loading">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         PAGE: TRANSACTIONS
+    ══════════════════════════════════════ -->
+    <div class="page" id="page-transactions">
+
+      <div class="page-header">
+        <div class="page-title">Transaction History</div>
+        <div class="page-subtitle">All your buy &amp; sell records</div>
+      </div>
+
+      <div class="search-bar">
+        <select id="tx-filter" onchange="loadTransactions(this.value)" style="width:200px">
+          <option value="">All Transactions</option>
+          <option value="BUY">BUY only</option>
+          <option value="SELL">SELL only</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#ID</th>
+              <th>Date &amp; Time</th>
+              <th>Stock</th>
+              <th>Type</th>
+              <th>Qty @ Price</th>
+              <th>Total Amount</th>
+            </tr>
+          </thead>
+          <tbody id="tx-tbody">
+            <tr><td colspan="6" class="loading">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════
+     TRADE MODAL
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="trade-modal">
+  <div class="modal">
+    <button class="modal-close" id="modal-close-btn">✕</button>
+    <div class="modal-title" id="modal-title">Buy Stock</div>
+    <div class="modal-stock" id="modal-stock-name">—</div>
+    <div class="modal-price" id="modal-price">₹0.00</div>
+
+    <div class="form-group">
+      <label>Quantity</label>
+      <input type="number" id="modal-qty" min="1" placeholder="Enter number of shares">
+    </div>
+
+    <div style="font-size:12px;color:var(--muted);margin-top:-8px;margin-bottom:16px">
+      Estimated Total: <strong style="color:var(--text)" id="modal-total">₹0.00</strong>
+    </div>
+
+    <input type="hidden" id="modal-stock-id">
+    <input type="hidden" id="modal-type">
+
+    <div class="modal-actions">
+      <button class="btn btn-buy" id="modal-confirm">Confirm Buy</button>
+      <button class="btn" style="background:var(--bg3);color:var(--muted)" onclick="closeModal()">Cancel</button>
+    </div>
+
+    <div class="alert" id="modal-msg"></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

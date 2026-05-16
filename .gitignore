@@ -1,0 +1,17 @@
+# TestSprite
+testsprite_tests/tmp/
+testsprite_tests/*.py
+.testsprite/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log

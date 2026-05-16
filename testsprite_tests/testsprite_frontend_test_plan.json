@@ -1,0 +1,1195 @@
+[
+  {
+    "id": "TC001",
+    "title": "Register a new account successfully",
+    "description": "A guest user can create a new account with valid details and see the app switch back to the login form after success.",
+    "category": "User Registration",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the registration form"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the name field with a new user name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with a new email address"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with a valid password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the account creation form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login form is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Register a new account and reach the dashboard",
+    "description": "A guest user can create a new account, then log in and land on the dashboard with portfolio content available.",
+    "category": "Authentication and Session Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the registration details with a new user and a valid password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the login credentials with the new user"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dashboard is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify portfolio summary data is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Log in with valid credentials and reach the dashboard",
+    "description": "An existing user can sign in with email and password and is taken to the dashboard after a successful login.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with valid credentials"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with valid credentials"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dashboard is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Log in with valid credentials",
+    "description": "A returning user can log in with email and password and reach the dashboard.",
+    "category": "Authentication and Session Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the login credentials with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dashboard is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify portfolio summary data is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Protect the dashboard from unauthenticated access",
+    "description": "A guest user attempting to open the dashboard is redirected away from protected content and does not remain on the dashboard.",
+    "category": "Authentication and Session Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the public entry page is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dashboard is not displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Log out and return to the login page",
+    "description": "This verifies that an authenticated user can end their session and return to the login page.",
+    "category": "User Logout",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the logout action in the sidebar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login page is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dashboard is no longer displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Start on the login and registration page",
+    "description": "A guest user can access the public entry page and see both login and registration access points.",
+    "category": "Authentication and Session Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify login access is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify registration access is visible"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Buy shares and see the portfolio update",
+    "description": "An authenticated user can open a buy trade, enter a valid quantity, confirm the trade, and see holdings and transaction history update.",
+    "category": "Dashboard Summary",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Open the buy trade modal for a stock"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a valid quantity"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the trade"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the holdings table is updated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the recent transactions table includes the new trade"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Sell owned shares and see balance changes",
+    "description": "An authenticated user can sell shares they already own and see the updated holdings and wallet balance afterward.",
+    "category": "Dashboard Summary",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Open the sell trade modal for an owned stock"
+      },
+      {
+        "type": "action",
+        "description": "Fill in a valid quantity"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the trade"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the holdings table is updated"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the wallet balance is updated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC010",
+    "title": "Buy shares from the stock list",
+    "description": "An authenticated user can buy shares from the stock list and see the purchase reflected in portfolio and transaction history.",
+    "category": "Buy Stock",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Click BUY on a stock row"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid quantity into the quantity field"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the purchase"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify holdings or transaction history are updated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC011",
+    "title": "Show the dashboard summary for a logged-in user",
+    "description": "An authenticated investor can open the dashboard and review the portfolio summary cards and overview tables.",
+    "category": "Dashboard Summary",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the dashboard to load"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify portfolio summary information is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify holdings, recent transactions, and top movers are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC012",
+    "title": "Sell owned shares from the stock list",
+    "description": "An authenticated user can sell shares they own from the stock list and see the sale reflected in holdings and wallet balance.",
+    "category": "Sell Stock",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Click SELL on a stock row the user owns"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid quantity into the quantity field"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the sale"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a success confirmation is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify holdings or wallet balance are updated"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC013",
+    "title": "Search and filter stocks before trading",
+    "description": "An authenticated user can browse stocks, narrow results by name or symbol and sector, and see the matching stock list update.",
+    "category": "Dashboard Summary",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Search for a stock by name or symbol"
+      },
+      {
+        "type": "action",
+        "description": "Filter stocks by sector"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify matching stock results are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the stock list reflects the applied filters"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC014",
+    "title": "Search stocks by name or symbol",
+    "description": "An authenticated user can search the stock list by name or symbol and see matching results in the stock browse view.",
+    "category": "Stock Market Browse",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Search for a stock by name or symbol"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify matching stocks are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the stock list is filtered"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC015",
+    "title": "View portfolio totals and recent activity after login",
+    "description": "A returning user can log in and review wallet balance, invested amount, current value, profit or loss, net worth, holdings, and recent trades.",
+    "category": "Dashboard Summary",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the dashboard to load"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify wallet balance, invested amount, current value, profit or loss, and net worth are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify holdings and recent transactions are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC016",
+    "title": "Filter stocks by sector",
+    "description": "An authenticated user can filter the stock list by sector and see only stocks from the selected sector.",
+    "category": "Stock Market Browse",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Filter stocks by sector"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify filtered stocks are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the stock list reflects the selected sector"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC017",
+    "title": "Move through dashboard sections and log out",
+    "description": "An authenticated user can switch between dashboard, stocks, and transactions from the sidebar and then log out to return to the public page.",
+    "category": "Dashboard Summary",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks section from the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Open the transactions section from the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Log out of the account"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the public page is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the dashboard is no longer displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC018",
+    "title": "Update estimated total while buying",
+    "description": "An authenticated user sees the estimated total update in real time while entering a buy quantity.",
+    "category": "Buy Stock",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Click BUY on a stock row"
+      },
+      {
+        "type": "action",
+        "description": "Enter a valid quantity into the quantity field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the estimated total is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the estimated total reflects the entered quantity"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC019",
+    "title": "Move between dashboard, stocks, and transactions",
+    "description": "This verifies that an authenticated user can navigate through the main sidebar views and see the active view update correctly.",
+    "category": "Sidebar Navigation",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the dashboard item in the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Click the stocks item in the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Click the transactions item in the sidebar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the transactions view is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the active navigation state matches the current view"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC020",
+    "title": "Review portfolio summary and navigate sections",
+    "description": "An authenticated user can review portfolio summary data and move between dashboard, stocks, and transactions using the sidebar.",
+    "category": "Dashboard Review Flows",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "View the dashboard summary"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view from the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Open the transactions view from the sidebar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify portfolio summary data is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify transactions are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC021",
+    "title": "Switch to transactions and view all trades",
+    "description": "This verifies that an authenticated user can open the transactions view and see the full transaction list for completed trades.",
+    "category": "Transaction History",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the transactions item in the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Select the all transactions filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the transaction list is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify transaction details are visible for date, stock, type, quantity, and amount"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC022",
+    "title": "Clear search returns the full stock list",
+    "description": "An authenticated user can clear a stock search and return to the full browse list.",
+    "category": "Stock Market Browse",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Search for a stock by name or symbol"
+      },
+      {
+        "type": "action",
+        "description": "Clear the search field"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the full stock list is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the search results are reset"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC023",
+    "title": "Reject invalid login credentials",
+    "description": "A guest user sees an error when submitting incorrect email or password and remains on the login form.",
+    "category": "User Login",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with invalid credentials"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with invalid credentials"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an authentication error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the login form remains displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC024",
+    "title": "Filter transactions to buy trades",
+    "description": "This verifies that an authenticated user can narrow the transaction history to only completed buy trades.",
+    "category": "Transaction History",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the transactions item in the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Select the buy transactions filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify buy transactions are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify sell transactions are not shown"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC025",
+    "title": "Filter transactions to sell trades",
+    "description": "This verifies that an authenticated user can narrow the transaction history to only completed sell trades.",
+    "category": "Transaction History",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the transactions item in the sidebar"
+      },
+      {
+        "type": "action",
+        "description": "Select the sell transactions filter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify sell transactions are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify buy transactions are not shown"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC026",
+    "title": "Reject a password that is too short during registration",
+    "description": "A guest user sees a validation error when trying to create an account with a password shorter than the minimum length.",
+    "category": "User Registration",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Switch to the registration form"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the name field with a new user name"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with a new email address"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with a short password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the account creation form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a password validation error is visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC027",
+    "title": "View transaction filters",
+    "description": "An authenticated user can switch transaction history between all, buy, and sell views and see the list update accordingly.",
+    "category": "Dashboard Review Flows",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "Open the transactions view"
+      },
+      {
+        "type": "action",
+        "description": "Filter transactions to buys"
+      },
+      {
+        "type": "action",
+        "description": "Filter transactions to sells"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify transaction entries are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the transaction list reflects the selected filter"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC028",
+    "title": "Show an empty state for a stock search with no matches",
+    "description": "An authenticated user sees an empty results state when searching for a stock term that returns no matches.",
+    "category": "Dashboard Summary",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Search for a term that matches no stocks"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty state message is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no stock results are displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC029",
+    "title": "Show empty state for no matching stocks",
+    "description": "An authenticated user sees an empty state when a stock search or sector filter returns no matches.",
+    "category": "Stock Market Browse",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Search for a stock using a unique value with no matches"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty state message is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify no stock rows are displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC030",
+    "title": "Prevent selling more shares than owned",
+    "description": "An authenticated user cannot sell more shares than they own and sees a validation error.",
+    "category": "Sell Stock",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Click SELL on a stock row the user owns"
+      },
+      {
+        "type": "action",
+        "description": "Enter a quantity larger than the owned shares into the quantity field"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the sale"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a quantity validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the trade is not completed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC031",
+    "title": "Prevent buying with an invalid quantity",
+    "description": "An authenticated user cannot submit a buy trade with an invalid quantity and sees a validation error.",
+    "category": "Buy Stock",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /dashboard.html"
+      },
+      {
+        "type": "action",
+        "description": "Open the stocks view"
+      },
+      {
+        "type": "action",
+        "description": "Click BUY on a stock row"
+      },
+      {
+        "type": "action",
+        "description": "Enter an invalid quantity into the quantity field"
+      },
+      {
+        "type": "action",
+        "description": "Confirm the purchase"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a quantity validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the trade is not completed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC032",
+    "title": "Show an empty transaction state when no trades exist",
+    "description": "This verifies that a user with no completed trades sees an empty transaction state instead of an incorrect list.",
+    "category": "Transaction History",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /login"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the email field with {{LOGIN_USER}}"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the password field with {{LOGIN_PASSWORD}}"
+      },
+      {
+        "type": "action",
+        "description": "Submit the login form"
+      },
+      {
+        "type": "action",
+        "description": "Click the transactions item in the sidebar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an empty state message is displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the transaction list is not displayed"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC033",
+    "title": "Reject a short password during registration",
+    "description": "A guest user sees a validation error when trying to register with a password shorter than the minimum length.",
+    "category": "Authentication and Session Flow",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill in the registration details with a new user and a short password"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a password validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the account is not created"
+      }
+    ],
+    "priority": "Low"
+  }
+]
